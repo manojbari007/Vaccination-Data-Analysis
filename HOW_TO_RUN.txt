@@ -1,0 +1,46 @@
+VACCINATION DATA ANALYSIS PROJECT
+===================================
+
+1. PRE-REQUISITES
+-----------------
+   - Install Python
+   - Open Terminal/Command Prompt
+   - Run: pip install -r requirements.txt
+
+2. PROJECT STRUCTURE
+--------------------
+   - dataset/           : Contains your Excel data files
+   - cleaned_data/      : Will store processed CSVs
+   - database/          : Will store the SQL database
+   - scripts/           : Python code
+     - data_cleaning.py : Cleans raw Excel data
+     - setup_database.py: Creates database and imports data
+     - eda_analysis.py  : Generates insights and charts
+
+3. HOW TO RUN
+-------------
+   Step 1: CLEAN DATA
+   Run: python scripts/data_cleaning.py
+   (This reads Excel files, fixes errors, and creates CSVs in cleaned_data folder)
+
+   Step 2: SETUP DATABASE
+   Run: python scripts/setup_database.py
+   (This creates vaccination.db and creates SQL tables)
+
+   Step 3: ANALYZE
+   Run: python scripts/eda_analysis.py
+   (This runs queries to answer questions and creates plots)
+
+4. POWER BI
+-----------
+   - Open Power BI Desktop
+   - Get Data -> SQLite Database (or Text/CSV from cleaned_data/)
+   - Import tables
+   - Create Visualizations as per the Problem Statement
+
+5. DATASET & APPROACH
+---------------------
+   - Problem: Analyze vaccination coverage and disease trends.
+   - Approach: Clean -> SQL Store -> Analyze/Visualize.
+   - See 'Project_Overview_and_Approach.md' for details.
+

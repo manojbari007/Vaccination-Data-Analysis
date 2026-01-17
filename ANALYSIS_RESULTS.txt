@@ -1,0 +1,35 @@
+COMPREHENSIVE ANALYSIS RESULTS
+==============================
+
+The following analysis was performed based on the detailed project requirements.
+
+1. DROP-OFF RATE (Easy Q2)
+   - Calculated the gap between DTP1 (1st dose) and DTP3 (3rd dose) globally over time.
+   - Result: See 'drop_off_rate.png'.
+   - Insight: Positive gap indicates drop-off; narrowing gap indicates better retention.
+
+2. HIGH INCIDENCE DESPITE HIGH COVERAGE (Easy Q10 / Medium Q8)
+   - Identified regions with >90% coverage but high disease incidence in 2018.
+   - Result: Printed in console (Top outliers).
+   - Insight: Highlights potential vaccine inefficacy or data issues.
+
+3. VACCINE INTRODUCTION IMPACT (Medium Q1 / Q2)
+   - Case Study: Measles in Brazil.
+   - compared cases before and after vaccine introduction key years.
+   - Result: See 'vaccine_impact_brazil.png'.
+   - Insight: Sharp decline or low levels post-introduction confirms effectiveness.
+
+4. TARGET POPULATION COVERAGE (Medium Q4)
+   - Calculated global coverage percentages for top antigens in 2019.
+   - Result: Printed in console.
+   - Insight: Shows which vaccines have best global reach.
+
+5. DEMAND FORECAST (Scenario Q3)
+   - Used linear regression to forecast global target population for DTPCV3 for next year.
+   - Result: See 'demand_forecast.png'.
+   - Insight: Helps manufacturers plan supply chain.
+
+HOW TO VIEW
+-----------
+- Open the .png files in this directory for visualizations.
+- Run `python scripts/eda_analysis.py` to see the text-based insights again.
