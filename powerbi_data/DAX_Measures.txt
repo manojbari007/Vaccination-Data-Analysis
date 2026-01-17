@@ -1,0 +1,158 @@
+
+// ============================================
+// DAX MEASURES FOR VACCINATION DATA DASHBOARD
+// ============================================
+// Copy these measures into Power BI Desktop
+// Go to Modeling > New Measure and paste each measure
+
+// --- BASIC METRICS ---
+
+// Average Coverage
+Average Coverage = 
+AVERAGE('Coverage'[avg_coverage])
+
+// Total Doses Administered
+Total Doses = 
+SUM('Coverage'[total_doses])
+
+// Total Target Population
+Total Target = 
+SUM('Coverage'[total_target])
+
+// Coverage Rate (calculated)
+Coverage Rate = 
+DIVIDE([Total Doses], [Total Target], 0) * 100
+
+// Total Disease Cases
+Total Cases = 
+SUM('Cases'[cases])
+
+// --- COMPARATIVE METRICS ---
+
+// Year-over-Year Coverage Change
+YoY Coverage Change = 
+VAR CurrentYearCoverage = [Average Coverage]
+VAR PreviousYearCoverage = 
+    CALCULATE(
+        [Average Coverage],
+        DATEADD('DimYears'[year], -1, YEAR)
+    )
+RETURN
+    CurrentYearCoverage - PreviousYearCoverage
+
+// Coverage vs 90% Target
+Coverage Gap to 90% = 
+90 - [Average Coverage]
+
+// Countries Above 90% Coverage
+Countries Above 90% = 
+CALCULATE(
+    DISTINCTCOUNT('Coverage'[country_code]),
+    'Coverage'[avg_coverage] >= 90
+)
+
+// Countries Below 50% Coverage
+Countries Below 50% = 
+CALCULATE(
+    DISTINCTCOUNT('Coverage'[country_code]),
+    'Coverage'[avg_coverage] < 50
+)
+
+// --- RANKING METRICS ---
+
+// Country Coverage Rank
+Coverage Rank = 
+RANKX(
+    ALL('Coverage'[country_name]),
+    [Average Coverage],
+    ,
+    DESC,
+    DENSE
+)
+
+// Antigen Coverage Rank
+Antigen Rank = 
+RANKX(
+    ALL('Antigens'[antigen]),
+    [Average Coverage],
+    ,
+    DESC,
+    DENSE
+)
+
+// --- TIME INTELLIGENCE ---
+
+// Coverage This Decade
+Coverage This Decade = 
+CALCULATE(
+    [Average Coverage],
+    'DimYears'[decade] = MAX('DimYears'[decade])
+)
+
+// Coverage Last Decade
+Coverage Last Decade = 
+CALCULATE(
+    [Average Coverage],
+    'DimYears'[decade] = MAX('DimYears'[decade]) - 10
+)
+
+// Decade Improvement
+Decade Improvement = 
+[Coverage This Decade] - [Coverage Last Decade]
+
+// --- CONDITIONAL FORMATTING ---
+
+// Coverage Status
+Coverage Status = 
+SWITCH(
+    TRUE(),
+    [Average Coverage] >= 90, "Excellent",
+    [Average Coverage] >= 70, "Good",
+    [Average Coverage] >= 50, "Fair",
+    "Needs Improvement"
+)
+
+// Coverage Color
+Coverage Color = 
+SWITCH(
+    TRUE(),
+    [Average Coverage] >= 90, "#2E7D32",  // Green
+    [Average Coverage] >= 70, "#F9A825",  // Yellow
+    [Average Coverage] >= 50, "#EF6C00",  // Orange
+    "#C62828"  // Red
+)
+
+// --- DTP DROP-OFF ANALYSIS ---
+
+// DTP1 Coverage
+DTP1 Coverage = 
+CALCULATE(
+    AVERAGE('Coverage'[avg_coverage]),
+    'Antigens'[antigen] = "DTPCV1"
+)
+
+// DTP3 Coverage
+DTP3 Coverage = 
+CALCULATE(
+    AVERAGE('Coverage'[avg_coverage]),
+    'Antigens'[antigen] = "DTPCV3"
+)
+
+// DTP Drop-off Rate
+DTP Dropoff Rate = 
+[DTP1 Coverage] - [DTP3 Coverage]
+
+// --- DISEASE METRICS ---
+
+// Average Incidence Rate
+Avg Incidence Rate = 
+AVERAGE('Incidence'[incidence_rate])
+
+// Case Reduction %
+Case Reduction % = 
+VAR EarlyCases = 
+    CALCULATE(SUM('Cases'[cases]), 'DimYears'[year] <= 2000)
+VAR RecentCases = 
+    CALCULATE(SUM('Cases'[cases]), 'DimYears'[year] >= 2015)
+RETURN
+    DIVIDE(EarlyCases - RecentCases, EarlyCases, 0) * 100

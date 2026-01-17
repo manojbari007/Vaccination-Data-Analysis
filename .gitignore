@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific - large files
+*.xlsx
+database/*.db
+
+# Keep cleaned data CSVs for deployment
+!cleaned_data/*.csv
+!powerbi_data/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local settings
+.env
+*.local
